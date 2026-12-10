@@ -91,8 +91,25 @@ const setAside = (ws, lines) => {
   for (let n = 1; n <= pdf.numPages; n++) {
     const pg = await pdf.getPage(n);
     const tc = await pg.getTextContent();
+    // Rebuild each line from where the glyphs sit, not from the reader's own guesses at
+    // spaces: letter-spaced small capitals otherwise come out as "Co mpiled" in some
+    // Chromium builds. A gap wider than a fifth of the type size is a space.
     let s = '';
-    for (const it of tc.items) s += it.str + (it.hasEOL ? '\n' : '');
+    let prev = null;
+    for (const it of tc.items) {
+      if (!it.str) { if (it.hasEOL) { s += '\n'; prev = null; } continue; }
+      const [, , , d, x, y] = it.transform;
+      const size = Math.abs(d) || 10;
+      if (!it.str.trim()) { continue; }
+      if (prev) {
+        const sameLine = Math.abs(y - prev.y) < size * 0.5;
+        const gap = x - prev.end;
+        s += !sameLine ? '\n' : gap > size * 0.2 ? ' ' : '';
+      }
+      s += it.str;
+      prev = { y, end: x + it.width };
+      if (it.hasEOL) { s += '\n'; prev = null; }
+    }
     pages.push(s);
     for (const a of await pg.getAnnotations()) { if (a.subtype === 'Link' && a.url) links++; if (a.subtype === 'Widget') forms++; }
   }
