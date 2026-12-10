@@ -27,7 +27,15 @@ jobs:
           node-version: 22
 
       - run: npm install --no-audit --no-fund
-      - run: npx playwright install --with-deps chromium
+      # GitHub's machines come with Google Chrome; use it. Only if it's missing, fetch
+      # Playwright's Chromium (its --with-deps font packages don't exist on every image).
+      - name: Find a browser
+        run: |
+          if command -v google-chrome >/dev/null; then
+            echo "CHROME=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            npx playwright install chromium
+          fi
 
       - name: Build chapter files, PDF, EPUB and website content
         run: npm run build
