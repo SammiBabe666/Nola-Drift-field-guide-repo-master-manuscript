@@ -1,0 +1,52 @@
+/* The Nola Drift Field Guide — reading-edition styles, shared by the PDF and the EPUB.
+   Typography only: charcoal ink, muted violet accents, IM Fell for reading,
+   Grenze Gotisch for the title alone. */
+@font-face { font-family: "Grenze Gotisch"; src: url("fonts/grenze-gotisch.woff"); }
+@font-face { font-family: "IM Fell"; src: url("fonts/fell-roman.woff"); }
+@font-face { font-family: "IM Fell"; font-style: italic; src: url("fonts/fell-italic.woff"); }
+@font-face { font-family: "IM Fell SC"; src: url("fonts/fell-sc.woff"); }
+
+body { font-family: "IM Fell", Georgia, serif; line-height: 1.55; margin: 0; color: #1d1a22; hyphens: manual; -webkit-hyphens: manual; }
+p { margin: 0 0 .75em; orphans: 2; widows: 2; }
+
+.fg-titleblock { text-align: center; }
+.fg-title { font-family: "IM Fell SC", "IM Fell", Georgia, serif; font-weight: normal; font-size: 2.1em; line-height: 1.15; letter-spacing: .06em; margin: 0 0 .6em; }
+.fg-subtitle { font-style: italic; font-size: 1.1em; margin: 0 auto 1.2em; max-width: 26em; }
+.fg-attribution { font-family: "IM Fell SC", Georgia, serif; letter-spacing: .08em; color: #5b4a78; }
+
+.fg-ch-head { text-align: center; margin: 0 0 2em; }
+.fg-ch-title { font-family: "IM Fell SC", "IM Fell", Georgia, serif; font-weight: normal; font-size: 1.75em; line-height: 1.15; letter-spacing: .06em; margin: 0 0 .35em; page-break-after: avoid; break-after: avoid; }
+.fg-roman { color: #5b4a78; }
+.fg-ch-sub { font-style: italic; font-size: 1.08em; margin: 0 0 1.1em; }
+.fg-meta { display: inline-block; margin: 0 auto; padding: .55em 1.1em; border-top: 1px solid #b9b0c9; border-bottom: 1px solid #b9b0c9; font-size: .9em; text-align: left; }
+.fg-meta div { margin: .15em 0; }
+.fg-meta dt, .fg-terms dt { display: inline; font-family: "IM Fell SC", Georgia, serif; letter-spacing: .05em; color: #5b4a78; }
+.fg-meta dd, .fg-terms dd { display: inline; margin: 0; }
+
+h3.fg-h3, h4.fg-h3, .fg-h3 { font-family: "IM Fell SC", Georgia, serif; font-weight: normal; font-size: 1.28em; letter-spacing: .04em; margin: 1.8em 0 .6em; page-break-after: avoid; break-after: avoid; }
+.fg-h4 { font-family: "IM Fell", Georgia, serif; font-style: italic; font-weight: normal; font-size: 1.12em; margin: 1.3em 0 .35em; page-break-after: avoid; break-after: avoid; }
+.fg-h5 { font-family: "IM Fell SC", Georgia, serif; font-weight: normal; font-size: 1em; letter-spacing: .05em; color: #5b4a78; margin: 1.1em 0 .25em; page-break-after: avoid; break-after: avoid; }
+
+.fg-list { margin: 0 0 1em; padding-left: 1.3em; }
+.fg-list li { margin: .2em 0; }
+.fg-terms { margin: 0 0 1em; }
+.fg-terms div { margin: 0 0 .6em; }
+.fg-note { margin: 1.8em 0 0; padding: .7em 1em; border-left: 2px solid #5b4a78; font-style: italic; page-break-inside: avoid; break-inside: avoid; }
+.fg-note p { margin: 0; }
+.fg-note-label { font-family: "IM Fell SC", Georgia, serif; font-style: normal; letter-spacing: .06em; color: #5b4a78; }
+.fg-final-note { margin-top: 2.2em; }
+.fg-final-note .fg-h3 { text-align: center; }
+.fg-sig { font-style: italic; text-align: right; margin-top: 1.4em; }
+
+/* front and back matter */
+.contents h2, .colophon h2 { font-family: "IM Fell SC", Georgia, serif; font-weight: normal; font-size: 1.5em; letter-spacing: .06em; text-align: center; margin: 0 0 1.2em; }
+.toc-list { list-style: none; margin: 0; padding: 0; }
+.toc-list li { margin: .45em 0; }
+.toc-list a { color: inherit; text-decoration: none; }
+.toc-list .r { display: inline-block; min-width: 2.4em; font-family: "IM Fell SC", Georgia, serif; color: #5b4a78; }
+.colophon { font-size: .9em; text-align: center; }
+.colophon p { margin: 0 0 .6em; }
+
+/* the artist's photographs at a chapter's opening */
+.fg-art { margin: 0 0 1.6em; text-align: center; }
+.fg-art img { max-width: 100%; height: auto; }

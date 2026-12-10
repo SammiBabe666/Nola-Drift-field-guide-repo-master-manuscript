@@ -1,0 +1,14 @@
+{
+  "about": "The Explore the Drift menu group as it stands on noladrift.com (src/data/site.mjs is where it is edited). Recorded here for reference.",
+  "label": "Explore the Drift",
+  "items": [
+    { "label": "The Field Guide", "path": "/field-guide/", "note": "the reference manual" },
+    { "label": "The Low Way", "path": "/the-low-way/", "note": "the philosophy" },
+    { "label": "The Altar", "path": "/altar/", "note": "the instruments" },
+    { "label": "The Workshop", "path": "/workshop/", "note": "what she builds" },
+    { "label": "The Tarot Room", "path": "/tarot/", "note": "draw three cards" },
+    { "label": "Daily Drift", "url": "https://daily.noladrift.com/", "note": "an omen a day" },
+    { "label": "The Archive", "path": "/archive/", "note": "everything left behind" }
+  ],
+  "topLevel": ["The Drift", "The Artist", "The Sound", "Discography", "Explore the Drift", "Contact"]
+}

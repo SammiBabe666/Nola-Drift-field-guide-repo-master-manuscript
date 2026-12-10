@@ -1,0 +1,23 @@
+{
+  "name": "nola-drift-field-guide",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Nola Drift Field Guide: master manuscript and publication system.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build:manuscript": "node scripts/build-manuscript.mjs",
+    "build:publications": "node scripts/build-publications.mjs",
+    "build:website-content": "node scripts/build-website-content.mjs",
+    "build": "node scripts/build-manuscript.mjs && node scripts/build-publications.mjs && node scripts/build-website-content.mjs",
+    "validate": "node scripts/validate-publications.mjs",
+    "test": "npm run build && npm run validate"
+  },
+  "devDependencies": {
+    "jszip": "^3.10.1",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.2.108",
+    "playwright": "^1.63.0",
+    "sharp": "^0.35.4"
+  }
+}

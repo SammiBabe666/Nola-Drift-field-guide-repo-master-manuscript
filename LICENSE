@@ -1,0 +1,16 @@
+The Nola Drift Field Guide
+Copyright © 2026 Nola Drift. All rights reserved.
+
+The manuscript (manuscript/, source/), the photographs and artwork (assets/cover/,
+assets/chapter-art/) and the published editions (publications/) are the work of
+Nola Drift. You may read, download and share the PDF and EPUB editions freely and
+unchanged, for non-commercial purposes. Please keep the words intact.
+
+The fonts in assets/typography/ are IM Fell (Igino Marini) and Grenze Gotisch, each
+under the SIL Open Font License 1.1; see the licence files beside them.
+
+The build scripts (scripts/, .github/) may be reused under the MIT License:
+Permission is hereby granted, free of charge, to any person obtaining a copy of this
+software, to deal in the software without restriction, including the rights to use,
+copy, modify, merge, publish and distribute it, provided this notice is included.
+The software is provided "as is", without warranty of any kind.

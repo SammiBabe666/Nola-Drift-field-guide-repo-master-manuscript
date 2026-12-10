@@ -1,0 +1,76 @@
+name: Build and validate the Field Guide
+
+# Runs when the manuscript, its pictures or the build change; and by hand.
+# It never publishes to the website. A tag such as v1.0.0 makes a GitHub Release
+# with the editions attached; the website then syncs that tag on purpose
+# (see website/integration-guide.md).
+
+on:
+  push:
+    branches: [main]
+    paths: ['manuscript/**', 'assets/**', 'publications/book.css', 'publications/publication-metadata/edition.json', 'scripts/**', 'website/content/cross-links.json', 'package.json', '.github/workflows/build-publications.yml']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+
+      - name: Build chapter files, PDF, EPUB and website content
+        run: npm run build
+
+      - name: Validate (word for word, structure, packaging)
+        run: npm run validate
+
+      - name: EPUBCheck (the W3C validator)
+        run: |
+          curl -sSL -o epubcheck.zip https://github.com/w3c/epubcheck/releases/download/v5.2.1/epubcheck-5.2.1.zip
+          unzip -q epubcheck.zip -d epubcheck
+          java -jar epubcheck/epubcheck-5.2.1/epubcheck.jar publications/epub/Nola-Drift-Field-Guide.epub
+
+      # The committed editions must be the ones the manuscript produces.
+      - name: Committed files are up to date
+        run: |
+          git status --porcelain manuscript publications website reference assets
+          if [ -n "$(git status --porcelain manuscript reference website/content/cross-links.json)" ]; then
+            echo "::error::Generated files differ from what is committed. Run npm run build locally and commit the result."
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: field-guide-editions
+          path: |
+            publications/pdf/Nola-Drift-Field-Guide.pdf
+            publications/epub/Nola-Drift-Field-Guide.epub
+            publications/publication-metadata/
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: field-guide-editions
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            pdf/Nola-Drift-Field-Guide.pdf
+            epub/Nola-Drift-Field-Guide.epub
+            publication-metadata/checksums.json
