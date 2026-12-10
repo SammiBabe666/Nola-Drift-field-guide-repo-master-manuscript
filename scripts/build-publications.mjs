@@ -46,7 +46,7 @@ const colophonLines = [
   `© ${YEAR} Nola Drift · noladrift.com`,
   'Set in IM Fell, with Grenze Gotisch on the cover; both under the SIL Open Font License.',
 ];
-const contentsHtml = (href) => `<nav class="contents" aria-labelledby="contents-h"><h2 id="contents-h">Contents</h2><ol class="toc-list">${toc.map((c) => `<li><a href="${href(c)}">${c.roman ? `<span class="r">${c.roman}.</span>` : '<span class="r"></span>'}${esc(titleCase(c.title))}</a></li>`).join('')}</ol></nav>`;
+const contentsHtml = (href) => `<nav class="contents" aria-labelledby="contents-h"><h2 id="contents-h">Contents</h2><ol class="toc-list">${toc.map((c) => `<li><a href="${href(c)}">${c.roman ? `<span class="r">${c.roman}.</span>` : ''}${esc(titleCase(c.title))}</a></li>`).join('')}</ol></nav>`;
 const colophonHtml = `<section class="colophon" aria-label="Colophon"><h2>Colophon</h2>${colophonLines.map((l) => `<p>${esc(l)}</p>`).join('')}</section>`;
 writeFileSync(join(root, 'publications/publication-metadata/front-back-matter.json'), JSON.stringify({ contents: ['Contents', ...toc.map((c) => (c.roman ? `${c.roman}. ` : '') + titleCase(c.title))], colophon: ['Colophon', ...colophonLines] }, null, 2) + '\n');
 
