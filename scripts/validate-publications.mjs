@@ -117,8 +117,22 @@ const setAside = (ws, lines) => {
   const text = pages.join('\n');
   const got = setAside(setAside(words(text), matter.contents), matter.colophon);
   // Page numbers are bare numerals; numbers in the prose always carry their full stop ("1.").
-  const d = compareWords(expected, got, { allowExtra: (w) => /^\d+$/.test(w) && +w <= pdf.numPages });
-  if (d.length) fail('PDF text', d); else report.push(`PDF: ${pdf.numPages} pages, text identical to the manuscript (page numbers set aside)`);
+  let d = compareWords(expected, got, { allowExtra: (w) => /^\d+$/.test(w) && +w <= pdf.numPages });
+  if (!d.length) report.push(`PDF: ${pdf.numPages} pages, text identical to the manuscript (page numbers set aside)`);
+  else {
+    // Some Chromium builds store letter-spaced small capitals as separate pieces, so the
+    // text reader splits words ("Co mpiled"). Compare letter by letter with the spaces
+    // left out: any changed, missing or added letter or punctuation mark still fails.
+    if (expected.some((w) => /^\d+$/.test(w))) throw new Error('the manuscript has a bare number; the page-number rule needs revisiting');
+    const flat = (ws) => ws.join('');
+    const a = flat(expected), b = flat(got.filter((w) => !/^\d+$/.test(w)));
+    if (a === b) report.push(`PDF: ${pdf.numPages} pages, text identical to the manuscript letter for letter (this Chromium splits spaced capitals, so spaces were set aside)`);
+    else {
+      let i = 0; while (i < a.length && a[i] === b[i]) i++;
+      d = [`first difference at letter ${i}: manuscript …${a.slice(Math.max(0, i - 30), i + 30)}… / PDF …${b.slice(Math.max(0, i - 30), i + 30)}…`];
+      fail('PDF text', d);
+    }
+  }
   if (links) problems.push(`PDF: ${links} web link(s) found; the PDF must not link to the website`);
   if (forms) problems.push(`PDF: ${forms} form field(s) found`);
   const outline = await pdf.getOutline();
