@@ -125,7 +125,14 @@ const setAside = (ws, lines) => {
     // left out: any changed, missing or added letter or punctuation mark still fails.
     if (expected.some((w) => /^\d+$/.test(w))) throw new Error('the manuscript has a bare number; the page-number rule needs revisiting');
     const flat = (ws) => ws.join('');
-    const a = flat(expected), b = flat(got.filter((w) => !/^\d+$/.test(w)));
+    const a = flat(expected);
+    // The contents and colophon are split the same way, so set them aside here too:
+    // the contents lines in order from the start, the colophon lines in order from the end.
+    let b = flat(words(text).filter((w) => !/^\d+$/.test(w)));
+    let at = 0;
+    for (const line of matter.contents) { const f = flat(words(line)); const i = b.indexOf(f, at); if (i >= 0) { b = b.slice(0, i) + b.slice(i + f.length); at = i; } }
+    const tail = matter.colophon.map((l) => flat(words(l).filter((w) => !/^\d+$/.test(w)))).join('');
+    if (b.endsWith(tail)) b = b.slice(0, -tail.length);
     if (a === b) report.push(`PDF: ${pdf.numPages} pages, text identical to the manuscript letter for letter (this Chromium splits spaced capitals, so spaces were set aside)`);
     else {
       let i = 0; while (i < a.length && a[i] === b[i]) i++;
