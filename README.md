@@ -124,3 +124,7 @@ Rebuilding unchanged text is not a new edition.
 ---
 
 Nola Drift is an artist and a creative world. It has nothing to do with New Orleans.
+
+## Compliance
+
+Self-audited for intellectual property, licensing and trademark issues on 14 December 2026: see [COMPLIANCE_AUDIT.md](COMPLIANCE_AUDIT.md).
